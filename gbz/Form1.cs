@@ -20,6 +20,7 @@ namespace gbz
         public Form1()
         {
             InitializeComponent();
+            using (var icon = typeof(Form1).Assembly.GetManifestResourceStream("app.ico")!) this.Icon = new Icon(icon);
             this.FormBorderStyle = FormBorderStyle.None;
             SetCustomRoundedRegion();
             InitEmulator();
