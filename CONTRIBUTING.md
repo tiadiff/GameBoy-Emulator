@@ -25,8 +25,8 @@ Please be respectful, collaborative, and considerate when participating in issue
 
 1. **Fork and clone the repository**:
    ```bash
-   git clone https://github.com/tiadiff/gbz.git
-   cd gbz
+   git clone https://github.com/tiadiff/GameBoy-Emulator.git
+   cd GameBoy-Emulator
    ```
 
 2. **Restore dependencies and build**:

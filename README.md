@@ -1,90 +1,67 @@
-# GBZ
+# GBZ: Game Boy emulator for Windows in C#
 
-**GBZ** brings classic Game Boy gaming to Windows with a realistic handheld shell design. Featuring a custom borderless rounded window contour, integrated volume slider, low-latency audio via NAudio, and full XInput gamepad integration, GBZ provides a nostalgic, immersive retro experience right on your desktop.
+[![Latest release](https://img.shields.io/github/v/release/tiadiff/GameBoy-Emulator)](https://github.com/tiadiff/GameBoy-Emulator/releases/latest)
+![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-<img width="489" height="754" alt="image" src="https://github.com/user-attachments/assets/3d7b8243-37dd-4d0d-ad06-027d597e6860" />
+GBZ puts a Game Boy on your desktop: a window with the shape of the handheld, a volume slider on the shell, and your Xbox controller for the buttons. It opens `.gb` and `.gbc` files.
+
+<img src="docs/images/game-boy-emulator-windows.png" width="360" alt="GBZ, a Game Boy emulator for Windows: a game on the screen of a window shaped like the original handheld">
+
+**[Download](https://github.com/tiadiff/GameBoy-Emulator/releases/latest)** · [Controls](#controls) · [Good to know](#good-to-know) · [Build from source](#build-from-source)
 
 ## Features
 
-- **Realistic Handheld Shell**: Custom non-rectangular window shape (rounded corners with classic Game Boy bottom-right contour) and borderless presentation.
-- **Draggable Anywhere**: Click and drag from any point on the handheld casing to move the window freely across your screen.
-- **GonFox Emulation Core**: High-accuracy Game Boy emulation powered by `GonFox.GameBoy.Core` with fast boot bypass support.
-- **Low-Latency Audio**: 48kHz 16-bit stereo sound playback powered by `NAudio` with real-time buffer management.
-- **Custom Volume Slider**: On-chassis custom slider control for dynamic master volume adjustment.
-- **XInput Controller Support**: Plug-and-play support for Xbox 360, Xbox One, Xbox Series X|S, and compatible XInput gamepads.
-- **ROM Loading**: Quick ROM loading dialog for `.gb` and `.gbc` files.
+- **The shape of the real thing.** No title bar and no menus. Drag the shell to move it.
+- **Xbox controller,** also with the left stick.
+- **Stereo sound** at 48 kHz, with a short buffer.
+- **Sharp pixels.** The picture is enlarged without smoothing.
+
+## Get started
+
+1. Download the ZIP from the [latest release](https://github.com/tiadiff/GameBoy-Emulator/releases/latest), extract it and start `gbz.exe`. It needs the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (x64).
+2. Click *ROM*, at the bottom left of the shell, and choose a `.gb` or `.gbc` file.
+
+GBZ comes without games. Use copies of cartridges that you own.
 
 ## Controls
 
-### Gamepad (XInput)
+| Game Boy | Xbox controller |
+| :--- | :--- |
+| D-pad | D-pad or left stick |
+| A | A |
+| B | B or X |
+| Start | Menu (Start) |
+| Select | View (Back) |
 
-| Controller Button | Game Boy Action |
-| ----------------- | --------------- |
-| D-Pad Up / Left Stick Up | Up |
-| D-Pad Down / Left Stick Down | Down |
-| D-Pad Left / Left Stick Left | Left |
-| D-Pad Right / Left Stick Right | Right |
-| **A** | A Button |
-| **B** or **X** | B Button |
-| **Start** | Start |
-| **Back** / View | Select |
+The **X** at the bottom left closes the emulator.
 
-### Mouse & Interface
+## Good to know
 
-- **Load ROM**: Click the control panel area on the bottom-left to select and load `.gb` / `.gbc` ROMs.
-- **Volume**: Drag the volume slider on the right side of the device.
-- **Move Window**: Click and drag anywhere on the console shell to reposition.
-- **Exit**: Click the **X** icon on the bottom-left corner to cleanly stop emulation and close the app.
+- **The buttons need a controller.** The keyboard is not supported yet.
+- **Progress is not saved.** The battery saves of the cartridges are not written to disk yet.
 
-## Requirements
+## Build from source
 
-- **Operating System**: Windows 10 (Build 19041+) or Windows 11
-- **Runtime**: [.NET 10.0 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (Windows x64)
-- **Controller**: XInput-compatible controller (recommended for gameplay)
+You need Windows and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
-## Getting Started
+```powershell
+git clone https://github.com/tiadiff/GameBoy-Emulator.git
+cd GameBoy-Emulator
+dotnet run --project gbz/gbz.csproj -c Release
+```
 
-### Download Release
-
-1. Download the latest `v1.0.0.zip` from the [Releases](https://github.com/tiadiff/gbz/releases) page.
-2. Extract the archive to your preferred directory.
-3. Launch `gbz.exe`.
-4. Click the load area on the console to pick your Game Boy ROM (`.gb` or `.gbc`).
-
-### Building From Source
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/tiadiff/gbz.git
-   cd gbz
-   ```
-
-2. Build in Release mode:
-   ```bash
-   dotnet build -c Release
-   ```
-
-3. Run the executable:
-   ```bash
-   dotnet run --project gbz/gbz.csproj -c Release
-   ```
-
-## Tech Stack & Dependencies
-
-- **Framework**: [.NET 10.0 (net10.0-windows)](https://dotnet.microsoft.com/)
-- **UI**: Windows Forms (WinForms) with custom GDI+ rendering
-- **Emulation**: `GonFox.GameBoy.Core` & `GonFox.GameBoy.Platform.Shared`
-- **Audio**: `NAudio`
-- **Input**: `SharpDX.XInput`
+The emulation is done by the `GonFox.GameBoy.Core` package, the sound by [NAudio](https://github.com/naudio/NAudio), the controller by SharpDX.XInput. The window is Windows Forms.
 
 ## Contributing
 
-Contributions, bug reports, and suggestions are welcome! Please check out [CONTRIBUTING.md](CONTRIBUTING.md) for details on guidelines and workflow.
+Keyboard support and battery saves are the most useful things to add. See [CONTRIBUTING.md](CONTRIBUTING.md), and [SECURITY.md](SECURITY.md) for security problems.
 
-## Security
+## Related projects
 
-For security vulnerability reporting procedures, please review our [Security Policy](SECURITY.md).
+- [DSZ](https://github.com/tiadiff/Nintendo-DS-Emulator), a Nintendo DS emulator for Windows with the melonDS core.
+- [VB-GBA](https://github.com/tiadiff/GBA-Emulator-HelpWanted), a Game Boy Advance emulator written from scratch in VB.NET.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+[MIT](LICENSE). Game Boy is a trademark of Nintendo. This project is not affiliated with Nintendo.
